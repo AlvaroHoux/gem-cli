@@ -29,7 +29,25 @@ def run():
 
     parser.add_argument("--quiet", action="store_true",help="Output only the raw AI response (no formatting)")
 
-    parser.add_argument("--model", type=str, default="gemini-2.0-flash", help="Set the Gemini model (e.g., gemini-2.0-flash)")
+    parser.add_argument("-m", "--model", type=str, default="gemini-2.0-flash", help="Model name (e.g., gpt-4o, claude-3-5, deepseek-r1:7b)")
+    
+    parser.add_argument(
+        "-P"
+        "--provider", 
+        type=str, 
+        default=None, 
+        choices=["google", "openai", "anthropic", "ollama"],
+        help="Force a specific AI provider. If not set, it's inferred from the model name."
+    )
+
+    parser.add_argument(
+        "-t"
+        "--temperature", 
+        type=float, 
+        default=0.7, 
+        help="Set AI creativity level (0.0 to 1.0). Lower values are more deterministic/precise."
+    )
+
     parser.add_argument(
         "--lang",
         type=str,
