@@ -20,6 +20,12 @@ dependencies = [
     "pydantic==2.12.4",        
     "markdown==3.7",           
     "weasyprint==62.3",        
+    "pydantic==2.12.4",
+    "langchain",
+    "langchain-google-genai",
+    "langchain-openai",
+    "langchain-anthropic",
+    "langchain-ollama"
 ]
 
 [project.scripts]
