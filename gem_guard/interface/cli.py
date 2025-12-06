@@ -24,6 +24,7 @@ def show_interface(mode, args, analyzer: SystemAnalyzer | None = None):
     
     grid.add_row("Model:", args.model)
     grid.add_row("Provider:", provider.capitalize())
+    grid.add_row("Temperature:", str(args.t__temperature))
     grid.add_row("Language:", args.lang)
 
     header_content = Group(
