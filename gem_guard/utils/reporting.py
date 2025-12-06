@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Dict, Optional
 
 from markdown import markdown
-from .commands import SystemInfo
+from ..commands import SystemInfo
 import html
 import re
 

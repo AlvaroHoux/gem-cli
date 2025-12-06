@@ -1,8 +1,8 @@
 from textual.app import App, ComposeResult
 from textual.containers import VerticalScroll, Horizontal
 from textual.widgets import Footer, Header, Static, Button, Markdown, LoadingIndicator, Select
-from .system import SystemAnalyzer
-from .reporting import ExportError, export_analysis
+from ..system import SystemAnalyzer
+from ..utils.reporting import ExportError, export_analysis
 from textual import work
 from pathlib import Path
 

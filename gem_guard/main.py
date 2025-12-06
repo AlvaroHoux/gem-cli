@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 
 from .system import SystemAnalyzer
-from .reporting import ExportError, export_analysis
+from .utils.reporting import ExportError, export_analysis
 from rich.console import Console
-from .cli import show_interface
-from .app import GemGuardApp
+from .interface.cli import show_interface
+from .interface.tui import GemGuardApp
 from pathlib import Path
 import argparse
 import sys

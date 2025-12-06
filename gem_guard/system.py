@@ -1,12 +1,12 @@
 from .commands import SystemInfo, getCommand, get_system_info
-from .reporting import AnalysisResult, SectionCapture
+from .utils.reporting import AnalysisResult, SectionCapture
 from dotenv import load_dotenv
-from .prompts import PROMPTS
-from google import genai
 from datetime import datetime
+from .ai.prompts import PROMPTS
 import subprocess
-import os
 
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.output_parsers import StrOutputParser
 
 ERROR_MESSAGES = {
     "pt-br": {
@@ -30,13 +30,7 @@ ERROR_MESSAGES = {
 class SystemAnalyzer:
     def __init__(self):
         load_dotenv()
-        api_key = os.getenv("GEMINI_API_KEY")
         self.system_info: SystemInfo = get_system_info()
-
-        if not api_key:
-            self.client = None
-        else:
-            self.client = genai.Client(api_key=api_key)
 
     def _messages(self, language: str):
         return ERROR_MESSAGES.get(language, ERROR_MESSAGES["en"])
@@ -98,20 +92,18 @@ class SystemAnalyzer:
 
         return template.format(**format_kwargs), sections
 
-    def perform_analysis(self, mode, model_id, language="pt-br") -> AnalysisResult:
+    def perform_analysis(self, mode, model, language="pt-br") -> AnalysisResult:
         messages = self._messages(language)
         prompt, sections = self._build_prompt(mode, language)
+        full_prompt = ChatPromptTemplate.from_template(prompt)
+        llm = model.get_model()
 
         if not prompt:
             ai_text = messages["api_error"].format(error="Prompt not found.")
-        elif not self.client:
-            ai_text = messages["missing_api_key"]
         else:
             try:
-                response = self.client.models.generate_content(
-                    model=model_id, contents=prompt
-                )
-                ai_text = response.text
+                chain = full_prompt | llm | StrOutputParser()
+                ai_text = chain.invoke(sections)
             except Exception as e:
                 error_msg = str(e)
                 if "429" in error_msg:
@@ -122,7 +114,7 @@ class SystemAnalyzer:
         return AnalysisResult(
             mode=mode,
             language=language,
-            model_id=model_id,
+            model_id=model.model_name,
             timestamp=datetime.utcnow(),
             system=self.system_info,
             prompt=prompt,
