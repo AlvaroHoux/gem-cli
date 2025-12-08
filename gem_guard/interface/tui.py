@@ -106,8 +106,9 @@ class GemGuardApp(App):
     #toolbar { dock: top; height: 5; margin-bottom: 1; align: center middle; background: $boost; padding: 1; }
     Button { margin: 0 1; min-width: 12; }
     Select { margin-right: 2; }
-    #model-select { width: 30; }
-    #lang-select { width: 15; }
+    #lang-select { width: 14; }
+    #provider-select { width: 20; }
+    #model-select { width: 35; }
     #results-container { width: 90%; height: 80%; border: solid green; padding: 1 2; background: $surface; }
     Markdown { padding: 1; }
     .title { text-align: center; text-style: bold; color: $secondary; margin-bottom: 1; }
