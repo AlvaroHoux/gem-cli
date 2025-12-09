@@ -32,7 +32,7 @@ def run():
     parser.add_argument("-m", "--model", type=str, default="gemini-2.0-flash", help="Model name (e.g., gpt-4o, claude-3-5, deepseek-r1:7b)")
     
     parser.add_argument(
-        "-P"
+        "-P",
         "--provider", 
         type=str, 
         default=None, 
@@ -41,7 +41,7 @@ def run():
     )
 
     parser.add_argument(
-        "-t"
+        "-t",
         "--temperature", 
         type=float, 
         default=0.7, 

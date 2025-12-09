@@ -75,25 +75,25 @@ class Model:
             "google": {
                 "keywords": ["gemini", "google"],
                 "factory": lambda: ChatGoogleGenerativeAI(
-                    model=self.model_name, temperature=self.temperature
+                    model=self.model_name, temperature=self.temperature, max_retries=0
                 ),
             },
             "openai": {
                 "keywords": ["gpt", "openai"],
                 "factory": lambda: ChatOpenAI(
-                    model=self.model_name, temperature=self.temperature
+                    model=self.model_name, temperature=self.temperature, max_retries=0
                 ),
             },
             "anthropic": {
                 "keywords": ["claude", "anthropic"],
                 "factory": lambda: ChatAnthropic(
-                    model=self.model_name, temperature=self.temperature
+                    model=self.model_name, temperature=self.temperature, max_retries=0
                 ),
             },
             "ollama": {
                 "keywords": ["llama", "mistral", "deepseek", "qwen"],
                 "factory": lambda: ChatOllama(
-                    model=self.model_name, temperature=self.temperature
+                    model=self.model_name, temperature=self.temperature, max_retries=0
                 ),
             },
         }

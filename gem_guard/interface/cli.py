@@ -12,7 +12,7 @@ from rich import box
 console = Console()
 
 def show_interface(mode, args, analyzer: SystemAnalyzer | None = None):
-    model = Model(args.model, args.P__provider, args.t__temperature)
+    model = Model(args.model, args.provider, args.temperature)
     provider = model.infer_provider_from_model()
 
     title = Text("🛡️ GEM Guard AI", style="bold cyan", justify="center")
@@ -24,7 +24,7 @@ def show_interface(mode, args, analyzer: SystemAnalyzer | None = None):
     
     grid.add_row("Model:", args.model)
     grid.add_row("Provider:", provider.capitalize())
-    grid.add_row("Temperature:", str(args.t__temperature))
+    grid.add_row("Temperature:", str(args.temperature))
     grid.add_row("Language:", args.lang)
 
     header_content = Group(
